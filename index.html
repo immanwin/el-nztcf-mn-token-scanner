@@ -1,0 +1,1184 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;T.O.K.E.N Scanner&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- QR Scanner Library --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script</p>
+<p class="p1"><span class="Apple-converted-space">        </span>src="https://unpkg.com/html5-qrcode"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type="text/javascript"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>GENERAL PAGE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f4f7f5;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>Arial,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Helvetica,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sans-serif;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1b4332;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>BLACK TITLE BANNER</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #000000;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 25px 15px 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>0 3px 10px</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(0, 0, 0, 0.25);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header h1 {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 32px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 1px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header p {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 8px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>MAIN CONTENT</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.main {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 500px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 25px 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>SCANNER</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.scanner-container {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 400px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>0 4px 15px</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(0, 0, 0, 0.10);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#reader {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>STATUS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#status {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #52796f;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 25px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>RESULT CARD</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.result {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 400px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 25px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>0 4px 15px</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(0, 0, 0, 0.10);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>PRAISE THE LORD</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.result-title {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 26px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1b4332;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>NAME</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.person-name {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 28px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1b4332;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>DETAILS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.detail {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 10px 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #344e41;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>PAYMENT STATUS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.payment {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 22px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* PAID */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.paid {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #b7e4c7;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1b4332;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* PENDING */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.pending {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ffe8a1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #7a5c00;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* UNKNOWN */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.unknown {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #eeeeee;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #333333;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>VERSE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.verse {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 22px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-top: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>1px solid #dddddd;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.6;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #52796f;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-style: italic;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.verse-reference {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-style: normal;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1b4332;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 5px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>SCAN AGAIN</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#scanAgain {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 400px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #2d6a4f;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#scanAgain:hover {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1b4332;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>ERROR</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.error-box {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 400px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ffe5e5;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #9b2226;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.5;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>FOOTER</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>footer {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: auto;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 25px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 28px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1b4332;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>MOBILE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 500px) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>.header h1 {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>font-size: 27px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>.header p {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>font-size: 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>.person-name {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>font-size: 24px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- =========================================</p>
+<p class="p1"><span class="Apple-converted-space">         </span>HEADER</p>
+<p class="p1"><span class="Apple-converted-space">    </span>========================================= --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="header"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;T.O.K.E.N Scanner&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;NZTCF - Movie Night&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- =========================================</p>
+<p class="p1"><span class="Apple-converted-space">         </span>MAIN</p>
+<p class="p1"><span class="Apple-converted-space">    </span>========================================= --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="main"&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Scanner --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="scanner-container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="reader"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Status --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="status"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>Starting camera...</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Error --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="errorBox"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>class="error-box"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Result --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="result"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>class="result"&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Changed from Scanned Information --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="result-title"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>Praise the Lord!</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Name --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="personName"</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>class="person-name"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Adults --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="adults"</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>class="detail"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Payment --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="payment"</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>class="payment"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Verse --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="verse"</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>class="verse"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Scan Again --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="scanAgain"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onclick="startScanner()"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>Scan Next Ticket</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- =========================================</p>
+<p class="p1"><span class="Apple-converted-space">         </span>FOOTER</p>
+<p class="p1"><span class="Apple-converted-space">    </span>========================================= --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>el</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>VARIABLES</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let scanner = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let scannerRunning = false;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>START SCANNER</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startScanner() {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("result")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display = "none";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("errorBox")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display = "none";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("scanAgain")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display = "none";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("status")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Starting camera...";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scannerRunning) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>scanner =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>new Html5Qrcode("reader");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>scanner</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.start(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>facingMode:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>"environment"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>fps: 10,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>qrbox: {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>width: 250,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>height: 250</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onScanSuccess,</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onScanFailure</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>)</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.then(function() {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scannerRunning = true;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.getElementById("status")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"Point the camera at a QR code";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>})</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.catch(function(error) {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scannerRunning = false;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showCameraError(error);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>QR SCAN SUCCESS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function onScanSuccess(decodedText) {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!scannerRunning) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>scannerRunning = false;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>scanner</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.stop()</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.then(function() {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>displayResult(decodedText);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>})</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.catch(function() {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>displayResult(decodedText);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>QR SCAN FAILURE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function onScanFailure(error) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ignore continuous scanning errors.</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>DISPLAY RESULT</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function displayResult(text) {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/*</p>
+<p class="p1"><span class="Apple-converted-space">             </span>Expected QR format:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">             </span>NZTCF MOVIE NIGHT</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">             </span>Name</p>
+<p class="p1"><span class="Apple-converted-space">             </span>Adults</p>
+<p class="p1"><span class="Apple-converted-space">             </span>Payment</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>*/</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let lines = text</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.split(/\r?\n/)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.map(line =&gt; line.trim())</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.filter(line =&gt; line !== "");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/*</p>
+<p class="p1"><span class="Apple-converted-space">             </span>Expected:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">             </span>lines[0] = NZTCF MOVIE NIGHT</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">             </span>lines[1] = Name</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">             </span>lines[2] = Adults</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">             </span>lines[3] = Payment</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>*/</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (lines.length &lt; 4) {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showInvalidQR();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let name = lines[1];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let adults = lines[2];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let payment = lines[3];</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/* =====================================</p>
+<p class="p1"><span class="Apple-converted-space">               </span>DISPLAY NAME</p>
+<p class="p1"><span class="Apple-converted-space">            </span>===================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("personName")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.innerText = name;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/* =====================================</p>
+<p class="p1"><span class="Apple-converted-space">               </span>DISPLAY ADULTS</p>
+<p class="p1"><span class="Apple-converted-space">            </span>===================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("adults")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"No. of Adults: " +</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>adults;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/* =====================================</p>
+<p class="p1"><span class="Apple-converted-space">               </span>PAYMENT STATUS</p>
+<p class="p1"><span class="Apple-converted-space">            </span>===================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let paymentElement =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.getElementById("payment");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>paymentElement</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.className =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"payment";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let verseElement =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.getElementById("verse");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/* =====================================</p>
+<p class="p1"><span class="Apple-converted-space">               </span>TRANSFERRED = PAID</p>
+<p class="p1"><span class="Apple-converted-space">            </span>===================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>payment</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.toLowerCase()</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.includes("transferred")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>) {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>paymentElement</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"PAID! ✅";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>paymentElement</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.classList</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.add("paid");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>verseElement.innerHTML =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'&lt;span class="verse-reference"&gt;' +</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'Luke 14:17' +</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'&lt;/span&gt;' +</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'...Come, for everything is now ready.’';</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/* =====================================</p>
+<p class="p1"><span class="Apple-converted-space">               </span>YET TO TRANSFER = PENDING</p>
+<p class="p1"><span class="Apple-converted-space">            </span>===================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>payment</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.toLowerCase()</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.includes(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"yet to transfer"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>) {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>paymentElement</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"PENDING... ⏱️";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>paymentElement</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.classList</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.add("pending");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>verseElement.innerHTML =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'&lt;span class="verse-reference"&gt;' +</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'Revelations 3:2' +</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'&lt;/span&gt;' +</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'... I have found your deeds unfinished ...';</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/* =====================================</p>
+<p class="p1"><span class="Apple-converted-space">               </span>UNKNOWN STATUS</p>
+<p class="p1"><span class="Apple-converted-space">            </span>===================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>else {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>paymentElement</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.innerText = payment;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>paymentElement</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.classList</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.add("unknown");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>verseElement.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>/* =====================================</p>
+<p class="p1"><span class="Apple-converted-space">               </span>SHOW RESULT</p>
+<p class="p1"><span class="Apple-converted-space">            </span>===================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("result")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"block";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("status")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"QR code scanned successfully";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("scanAgain")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"block";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>INVALID QR</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showInvalidQR() {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("errorBox")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"This QR code does not contain valid NZTCF Movie Night ticket information.";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("errorBox")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"block";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("scanAgain")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"block";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>CAMERA ERROR</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showCameraError(error) {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let message =</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Unable to access the camera.&lt;br&gt;&lt;br&gt;" +</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Please make sure:&lt;br&gt;" +</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"✓ You are using HTTPS&lt;br&gt;" +</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"✓ Camera permission is allowed&lt;br&gt;" +</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"✓ No other application is using the camera&lt;br&gt;&lt;br&gt;" +</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Error: " +</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>error;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("errorBox")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.innerHTML =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>message;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("errorBox")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.style.display =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"block";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.getElementById("status")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>.innerText =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Camera access failed";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">           </span>START ON PAGE LOAD</p>
+<p class="p1"><span class="Apple-converted-space">        </span>========================================= */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = function() {</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>startScanner();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
