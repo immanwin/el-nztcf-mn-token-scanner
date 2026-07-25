@@ -1,0 +1,1175 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+\
+<head>\
+\
+    <meta charset="UTF-8">\
+\
+    <meta name="viewport"\
+          content="width=device-width, initial-scale=1.0">\
+\
+    <title>T.O.K.E.N Scanner</title>\
+\
+\
+    <!-- QR Scanner Library -->\
+\
+    <script\
+        src="https://unpkg.com/html5-qrcode"\
+        type="text/javascript">\
+    </script>\
+\
+\
+    <style>\
+\
+        /* =========================================\
+           GENERAL PAGE\
+        ========================================= */\
+\
+        * \{\
+\
+            box-sizing: border-box;\
+\
+            margin: 0;\
+\
+            padding: 0;\
+\
+        \}\
+\
+\
+        body \{\
+\
+            min-height: 100vh;\
+\
+            background: #f4f7f5;\
+\
+            font-family:\
+\
+                Arial,\
+                Helvetica,\
+                sans-serif;\
+\
+            display: flex;\
+\
+            flex-direction: column;\
+\
+            align-items: center;\
+\
+            color: #1b4332;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           BLACK TITLE BANNER\
+        ========================================= */\
+\
+        .header \{\
+\
+            width: 100%;\
+\
+            background: #000000;\
+\
+            color: #ffffff;\
+\
+            text-align: center;\
+\
+            padding: 25px 15px 20px;\
+\
+            box-shadow:\
+\
+                0 3px 10px\
+\
+                rgba(0, 0, 0, 0.25);\
+\
+        \}\
+\
+\
+        .header h1 \{\
+\
+            font-size: 32px;\
+\
+            font-weight: bold;\
+\
+            letter-spacing: 1px;\
+\
+            color: #ffffff;\
+\
+        \}\
+\
+\
+        .header p \{\
+\
+            margin-top: 8px;\
+\
+            font-size: 18px;\
+\
+            color: #ffffff;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           MAIN CONTENT\
+        ========================================= */\
+\
+        .main \{\
+\
+            width: 100%;\
+\
+            max-width: 500px;\
+\
+            padding: 25px 20px;\
+\
+            display: flex;\
+\
+            flex-direction: column;\
+\
+            align-items: center;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           SCANNER\
+        ========================================= */\
+\
+        .scanner-container \{\
+\
+            width: 100%;\
+\
+            max-width: 400px;\
+\
+            background: white;\
+\
+            border-radius: 18px;\
+\
+            padding: 15px;\
+\
+            box-shadow:\
+\
+                0 4px 15px\
+\
+                rgba(0, 0, 0, 0.10);\
+\
+        \}\
+\
+\
+        #reader \{\
+\
+            width: 100%;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           STATUS\
+        ========================================= */\
+\
+        #status \{\
+\
+            width: 100%;\
+\
+            text-align: center;\
+\
+            margin-top: 18px;\
+\
+            font-size: 16px;\
+\
+            color: #52796f;\
+\
+            min-height: 25px;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           RESULT CARD\
+        ========================================= */\
+\
+        .result \{\
+\
+            display: none;\
+\
+            width: 100%;\
+\
+            max-width: 400px;\
+\
+            margin-top: 20px;\
+\
+            background: white;\
+\
+            border-radius: 18px;\
+\
+            padding: 25px;\
+\
+            text-align: center;\
+\
+            box-shadow:\
+\
+                0 4px 15px\
+\
+                rgba(0, 0, 0, 0.10);\
+\
+        \}\
+\
+\
+        /* =========================================\
+           PRAISE THE LORD\
+        ========================================= */\
+\
+        .result-title \{\
+\
+            font-size: 26px;\
+\
+            font-weight: bold;\
+\
+            margin-bottom: 20px;\
+\
+            color: #1b4332;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           NAME\
+        ========================================= */\
+\
+        .person-name \{\
+\
+            font-size: 28px;\
+\
+            font-weight: bold;\
+\
+            margin-bottom: 15px;\
+\
+            color: #1b4332;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           DETAILS\
+        ========================================= */\
+\
+        .detail \{\
+\
+            font-size: 18px;\
+\
+            margin: 10px 0;\
+\
+            color: #344e41;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           PAYMENT STATUS\
+        ========================================= */\
+\
+        .payment \{\
+\
+            font-size: 22px;\
+\
+            font-weight: bold;\
+\
+            margin-top: 18px;\
+\
+            padding: 12px;\
+\
+            border-radius: 10px;\
+\
+        \}\
+\
+\
+        /* PAID */\
+\
+        .paid \{\
+\
+            background: #b7e4c7;\
+\
+            color: #1b4332;\
+\
+        \}\
+\
+\
+        /* PENDING */\
+\
+        .pending \{\
+\
+            background: #ffe8a1;\
+\
+            color: #7a5c00;\
+\
+        \}\
+\
+\
+        /* UNKNOWN */\
+\
+        .unknown \{\
+\
+            background: #eeeeee;\
+\
+            color: #333333;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           VERSE\
+        ========================================= */\
+\
+        .verse \{\
+\
+            margin-top: 22px;\
+\
+            padding-top: 18px;\
+\
+            border-top:\
+\
+                1px solid #dddddd;\
+\
+            font-size: 16px;\
+\
+            line-height: 1.6;\
+\
+            color: #52796f;\
+\
+            font-style: italic;\
+\
+        \}\
+\
+\
+        .verse-reference \{\
+\
+            display: block;\
+\
+            font-weight: bold;\
+\
+            font-style: normal;\
+\
+            color: #1b4332;\
+\
+            margin-bottom: 5px;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           SCAN AGAIN\
+        ========================================= */\
+\
+        #scanAgain \{\
+\
+            display: none;\
+\
+            margin-top: 20px;\
+\
+            width: 100%;\
+\
+            max-width: 400px;\
+\
+            padding: 15px;\
+\
+            border: none;\
+\
+            border-radius: 12px;\
+\
+            background: #2d6a4f;\
+\
+            color: white;\
+\
+            font-size: 18px;\
+\
+            font-weight: bold;\
+\
+            cursor: pointer;\
+\
+        \}\
+\
+\
+        #scanAgain:hover \{\
+\
+            background: #1b4332;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           ERROR\
+        ========================================= */\
+\
+        .error-box \{\
+\
+            display: none;\
+\
+            width: 100%;\
+\
+            max-width: 400px;\
+\
+            margin-top: 20px;\
+\
+            padding: 20px;\
+\
+            background: #ffe5e5;\
+\
+            color: #9b2226;\
+\
+            border-radius: 12px;\
+\
+            text-align: center;\
+\
+            line-height: 1.5;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           FOOTER\
+        ========================================= */\
+\
+        footer \{\
+\
+            margin-top: auto;\
+\
+            padding: 25px;\
+\
+            font-size: 28px;\
+\
+            font-weight: bold;\
+\
+            color: #1b4332;\
+\
+        \}\
+\
+\
+        /* =========================================\
+           MOBILE\
+        ========================================= */\
+\
+        @media (max-width: 500px) \{\
+\
+            .header h1 \{\
+\
+                font-size: 27px;\
+\
+            \}\
+\
+\
+            .header p \{\
+\
+                font-size: 16px;\
+\
+            \}\
+\
+\
+            .person-name \{\
+\
+                font-size: 24px;\
+\
+            \}\
+\
+        \}\
+\
+    </style>\
+\
+</head>\
+\
+\
+<body>\
+\
+\
+    <!-- =========================================\
+         HEADER\
+    ========================================= -->\
+\
+    <header class="header">\
+\
+        <h1>T.O.K.E.N Scanner</h1>\
+\
+        <p>NZTCF - Movie Night</p>\
+\
+    </header>\
+\
+\
+    <!-- =========================================\
+         MAIN\
+    ========================================= -->\
+\
+    <main class="main">\
+\
+\
+        <!-- Scanner -->\
+\
+        <div class="scanner-container">\
+\
+            <div id="reader"></div>\
+\
+        </div>\
+\
+\
+        <!-- Status -->\
+\
+        <div id="status">\
+\
+            Starting camera...\
+\
+        </div>\
+\
+\
+        <!-- Error -->\
+\
+        <div id="errorBox"\
+             class="error-box">\
+\
+        </div>\
+\
+\
+        <!-- Result -->\
+\
+        <div id="result"\
+             class="result">\
+\
+\
+            <!-- Changed from Scanned Information -->\
+\
+            <div class="result-title">\
+\
+                Praise the Lord!\
+\
+            </div>\
+\
+\
+            <!-- Name -->\
+\
+            <div id="personName"\
+                 class="person-name">\
+\
+            </div>\
+\
+\
+            <!-- Adults -->\
+\
+            <div id="adults"\
+                 class="detail">\
+\
+            </div>\
+\
+\
+            <!-- Payment -->\
+\
+            <div id="payment"\
+                 class="payment">\
+\
+            </div>\
+\
+\
+            <!-- Verse -->\
+\
+            <div id="verse"\
+                 class="verse">\
+\
+            </div>\
+\
+\
+        </div>\
+\
+\
+        <!-- Scan Again -->\
+\
+        <button id="scanAgain"\
+                onclick="startScanner()">\
+\
+            Scan Next Ticket\
+\
+        </button>\
+\
+\
+    </main>\
+\
+\
+    <!-- =========================================\
+         FOOTER\
+    ========================================= -->\
+\
+    <footer>\
+\
+        el\
+\
+    </footer>\
+\
+\
+\
+    <script>\
+\
+\
+        /* =========================================\
+           VARIABLES\
+        ========================================= */\
+\
+        let scanner = null;\
+\
+        let scannerRunning = false;\
+\
+\
+\
+        /* =========================================\
+           START SCANNER\
+        ========================================= */\
+\
+        function startScanner() \{\
+\
+\
+            document\
+\
+                .getElementById("result")\
+\
+                .style.display = "none";\
+\
+\
+            document\
+\
+                .getElementById("errorBox")\
+\
+                .style.display = "none";\
+\
+\
+            document\
+\
+                .getElementById("scanAgain")\
+\
+                .style.display = "none";\
+\
+\
+            document\
+\
+                .getElementById("status")\
+\
+                .innerText =\
+\
+                "Starting camera...";\
+\
+\
+            if (scannerRunning) \{\
+\
+                return;\
+\
+            \}\
+\
+\
+            scanner =\
+\
+                new Html5Qrcode("reader");\
+\
+\
+            scanner\
+\
+                .start(\
+\
+                    \{\
+\
+                        facingMode:\
+\
+                            "environment"\
+\
+                    \},\
+\
+\
+                    \{\
+\
+                        fps: 10,\
+\
+                        qrbox: \{\
+\
+                            width: 250,\
+\
+                            height: 250\
+\
+                        \}\
+\
+                    \},\
+\
+\
+                    onScanSuccess,\
+\
+\
+                    onScanFailure\
+\
+                )\
+\
+\
+                .then(function() \{\
+\
+\
+                    scannerRunning = true;\
+\
+\
+                    document\
+\
+                        .getElementById("status")\
+\
+                        .innerText =\
+\
+                        "Point the camera at a QR code";\
+\
+\
+                \})\
+\
+\
+                .catch(function(error) \{\
+\
+\
+                    scannerRunning = false;\
+\
+\
+                    showCameraError(error);\
+\
+\
+                \});\
+\
+        \}\
+\
+\
+\
+        /* =========================================\
+           QR SCAN SUCCESS\
+        ========================================= */\
+\
+        function onScanSuccess(decodedText) \{\
+\
+\
+            if (!scannerRunning) \{\
+\
+                return;\
+\
+            \}\
+\
+\
+            scannerRunning = false;\
+\
+\
+            scanner\
+\
+                .stop()\
+\
+                .then(function() \{\
+\
+\
+                    displayResult(decodedText);\
+\
+\
+                \})\
+\
+\
+                .catch(function() \{\
+\
+\
+                    displayResult(decodedText);\
+\
+\
+                \});\
+\
+        \}\
+\
+\
+\
+        /* =========================================\
+           QR SCAN FAILURE\
+        ========================================= */\
+\
+        function onScanFailure(error) \{\
+\
+            // Ignore continuous scanning errors.\
+\
+        \}\
+\
+\
+\
+        /* =========================================\
+           DISPLAY RESULT\
+        ========================================= */\
+\
+        function displayResult(text) \{\
+\
+\
+            /*\
+             Expected QR format:\
+\
+             NZTCF MOVIE NIGHT\
+\
+             Name\
+             Adults\
+             Payment\
+\
+            */\
+\
+\
+            let lines = text\
+\
+                .split(/\\r?\\n/)\
+\
+                .map(line => line.trim())\
+\
+                .filter(line => line !== "");\
+\
+\
+            /*\
+             Expected:\
+\
+             lines[0] = NZTCF MOVIE NIGHT\
+\
+             lines[1] = Name\
+\
+             lines[2] = Adults\
+\
+             lines[3] = Payment\
+\
+            */\
+\
+\
+            if (lines.length < 4) \{\
+\
+\
+                showInvalidQR();\
+\
+\
+                return;\
+\
+            \}\
+\
+\
+            let name = lines[1];\
+\
+            let adults = lines[2];\
+\
+            let payment = lines[3];\
+\
+\
+            /* =====================================\
+               DISPLAY NAME\
+            ===================================== */\
+\
+            document\
+\
+                .getElementById("personName")\
+\
+                .innerText = name;\
+\
+\
+\
+            /* =====================================\
+               DISPLAY ADULTS\
+            ===================================== */\
+\
+            document\
+\
+                .getElementById("adults")\
+\
+                .innerText =\
+\
+                "No. of Adults: " +\
+\
+                adults;\
+\
+\
+\
+            /* =====================================\
+               PAYMENT STATUS\
+            ===================================== */\
+\
+            let paymentElement =\
+\
+                document\
+\
+                    .getElementById("payment");\
+\
+\
+            paymentElement\
+\
+                .className =\
+\
+                "payment";\
+\
+\
+            let verseElement =\
+\
+                document\
+\
+                    .getElementById("verse");\
+\
+\
+\
+            /* =====================================\
+               TRANSFERRED = PAID\
+            ===================================== */\
+\
+            if (\
+\
+                payment\
+\
+                    .toLowerCase()\
+\
+                    .includes("transferred")\
+\
+            ) \{\
+\
+\
+                paymentElement\
+\
+                    .innerText =\
+\
+                    "PAID! \uc0\u9989 ";\
+\
+\
+                paymentElement\
+\
+                    .classList\
+\
+                    .add("paid");\
+\
+\
+                verseElement.innerHTML =\
+\
+                    '<span class="verse-reference">' +\
+\
+                    'Luke 14:17' +\
+\
+                    '</span>' +\
+\
+                    '...Come, for everything is now ready.\'92';\
+\
+\
+            \}\
+\
+\
+\
+            /* =====================================\
+               YET TO TRANSFER = PENDING\
+            ===================================== */\
+\
+            else if (\
+\
+                payment\
+\
+                    .toLowerCase()\
+\
+                    .includes(\
+\
+                        "yet to transfer"\
+\
+                    )\
+\
+            ) \{\
+\
+\
+                paymentElement\
+\
+                    .innerText =\
+\
+                    "PENDING... \uc0\u9201 \u65039 ";\
+\
+\
+                paymentElement\
+\
+                    .classList\
+\
+                    .add("pending");\
+\
+\
+                verseElement.innerHTML =\
+\
+                    '<span class="verse-reference">' +\
+\
+                    'Revelation 3:2' +\
+\
+                    '</span>' +\
+\
+                    '... I have found your deeds unfinished ...';\
+\
+\
+            \}\
+\
+\
+\
+            /* =====================================\
+               UNKNOWN STATUS\
+            ===================================== */\
+\
+            else \{\
+\
+\
+                paymentElement\
+\
+                    .innerText = payment;\
+\
+\
+                paymentElement\
+\
+                    .classList\
+\
+                    .add("unknown");\
+\
+\
+                verseElement.innerHTML = "";\
+\
+            \}\
+\
+\
+\
+            /* =====================================\
+               SHOW RESULT\
+            ===================================== */\
+\
+            document\
+\
+                .getElementById("result")\
+\
+                .style.display =\
+\
+                "block";\
+\
+\
+            document\
+\
+                .getElementById("status")\
+\
+                .innerText =\
+\
+                "QR code scanned successfully";\
+\
+\
+            document\
+\
+                .getElementById("scanAgain")\
+\
+                .style.display =\
+\
+                "block";\
+\
+        \}\
+\
+\
+\
+        /* =========================================\
+           INVALID QR\
+        ========================================= */\
+\
+        function showInvalidQR() \{\
+\
+\
+            document\
+\
+                .getElementById("errorBox")\
+\
+                .innerText =\
+\
+                "This QR code does not contain valid NZTCF Movie Night ticket information.";\
+\
+\
+            document\
+\
+                .getElementById("errorBox")\
+\
+                .style.display =\
+\
+                "block";\
+\
+\
+            document\
+\
+                .getElementById("scanAgain")\
+\
+                .style.display =\
+\
+                "block";\
+\
+        \}\
+\
+\
+\
+        /* =========================================\
+           CAMERA ERROR\
+        ========================================= */\
+\
+        function showCameraError(error) \{\
+\
+\
+            let message =\
+\
+\
+                "Unable to access the camera.<br><br>" +\
+\
+\
+                "Please make sure:<br>" +\
+\
+\
+                "\uc0\u10003  You are using HTTPS<br>" +\
+\
+\
+                "\uc0\u10003  Camera permission is allowed<br>" +\
+\
+\
+                "\uc0\u10003  No other application is using the camera<br><br>" +\
+\
+\
+                "Error: " +\
+\
+\
+                error;\
+\
+\
+\
+            document\
+\
+                .getElementById("errorBox")\
+\
+                .innerHTML =\
+\
+                message;\
+\
+\
+            document\
+\
+                .getElementById("errorBox")\
+\
+                .style.display =\
+\
+                "block";\
+\
+\
+            document\
+\
+                .getElementById("status")\
+\
+                .innerText =\
+\
+                "Camera access failed";\
+\
+        \}\
+\
+\
+\
+        /* =========================================\
+           START ON PAGE LOAD\
+        ========================================= */\
+\
+        window.onload = function() \{\
+\
+\
+            startScanner();\
+\
+        \};\
+\
+\
+    </script>\
+\
+\
+</body>\
+\
+</html>}
